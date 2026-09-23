@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -188,7 +189,7 @@ public final class NmsPlatformFacade implements PlatformFacade {
         if (player == null) return;
         ItemStack eye = new ItemStack(Items.ENDER_EYE);
         if (!player.getInventory().add(eye)) {
-            ItemEntity item = player.drop(eye, false);
+            ItemEntity item = player.drop( eye, true, Prediction.PREDICTED);
             if (item != null) item.setNoPickUpDelay();
         }
     }
