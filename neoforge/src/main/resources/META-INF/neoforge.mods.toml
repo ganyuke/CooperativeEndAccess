@@ -23,6 +23,6 @@ side = "SERVER"
 [[dependencies.${mod_id}]]
 modId="adventure_platform_neoforge" # The ModID for Kyori's official NeoForge distribution
 type = "required"
-versionRange = "[7.2.0,)"
+versionRange = "[${adventure_platform_version},)"
 ordering = "NONE"
 side = "SERVER"

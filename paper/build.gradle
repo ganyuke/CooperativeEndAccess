@@ -1,6 +1,6 @@
 plugins {
     id 'java'
-    id("xyz.jpenilla.run-paper") version "3.0.2"
+    id("xyz.jpenilla.run-paper") version "3.1.0"
 }
 
 def mcVersion = (project.findProperty("mc_version") ?: "1.21.11").toString()
@@ -38,8 +38,12 @@ tasks.withType(JavaCompile).configureEach {
     options.release.set(targetJavaVersion)
 }
 
+def bundledConfig = 'io/github/ganyuke/cea/common/config.yml'
+
 processResources {
-    from(project(':core').sourceSets.main.resources)
+    from(project(':core').sourceSets.main.resources) {
+        filesMatching(bundledConfig) { path = 'config.yml' }
+    }
     def props = [version: version, paper_version: paperVersion, description: project.description]
     inputs.properties props
     filteringCharset = 'UTF-8'
@@ -51,7 +55,9 @@ tasks.named('jar', Jar) {
     def cleanModName = project.findProperty("mod_name")?.toString()?.replace(" ", "")
     archiveBaseName = cleanModName ?: "CooperativeEndAccess"
     
-    from(project(':core').sourceSets.main.output)
+    from(project(':core').sourceSets.main.output) {
+        exclude(bundledConfig)
+    }
     dependsOn(project(':core').tasks.named('classes'))
     
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

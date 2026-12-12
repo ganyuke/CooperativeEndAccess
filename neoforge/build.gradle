@@ -60,7 +60,7 @@ sourceSets.configureEach {
     }
 }
 dependencies {
-    implementation("net.kyori:adventure-platform-neoforge:7.2.0")
+    implementation("net.kyori:adventure-platform-neoforge:${adventure_platform_version}")
     jarJar(implementation("org.yaml:snakeyaml:2.7"))
 }
 

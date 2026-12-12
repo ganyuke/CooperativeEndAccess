@@ -8,9 +8,9 @@ Targets Paper servers on **Minecraft 1.21 to 26.2**. Expected to be used for sma
 
 Tested to work on all Minecraft 1.21.X versions and Paper's 26.2-37 alpha release.
 
-Fabric and NeoForge versions support only **Minecraft 26.2** and require the respective platform's [adventure-platform-mod](https://modrinth.com/mod/adventure-platform-mod) (version **7.0.0**) to be installed alongside this mod.
+Fabric and NeoForge versions support only **Minecraft 26.4** and require the respective platform's [adventure-platform-mod](https://modrinth.com/mod/adventure-platform-mod) (version **7.3.0**) to be installed alongside this mod.
 
-The Fabric version also requires [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 26.2 installed alonside this mod.
+The Fabric version also requires [Fabric API](https://modrinth.com/mod/fabric-api) for Minecraft 26.4 installed alonside this mod.
 
 ## Features
 
@@ -162,7 +162,7 @@ messages:
   waiting_action_bar: "<gold>Waiting for: <white><names>"
 ```
 
-You can also find this file in [`./core/src/main/resources/config.yml`](https://raw.githubusercontent.com/ganyuke/CooperativeEndAccess/refs/heads/main/src/main/resources/config.yml).
+You can also find this file in [`./core/src/main/resources/io/github/ganyuke/cea/common/config.yml`](core/src/main/resources/io/github/ganyuke/cea/common/config.yml).
 
 ### How do I tell you that your plugin is broken?
 

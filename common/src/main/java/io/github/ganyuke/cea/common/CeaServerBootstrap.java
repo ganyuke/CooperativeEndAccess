@@ -72,7 +72,7 @@ public final class CeaServerBootstrap {
     private void copyDefault() throws IOException {
         Path target = configDir.resolve(CONFIG_NAME);
         if (Files.exists(target)) return;
-        try (InputStream input = CeaServerBootstrap.class.getClassLoader().getResourceAsStream(CONFIG_NAME)) {
+        try (InputStream input = CeaServerBootstrap.class.getResourceAsStream(CONFIG_NAME)) {
             if (input == null) throw new IOException("Missing bundled " + CONFIG_NAME);
             Files.copy(input, target, StandardCopyOption.REPLACE_EXISTING);
         }

@@ -49,7 +49,7 @@ sourceSets.configureEach {
 }
 
 dependencies {
-    implementation('net.kyori:adventure-platform-fabric:7.2.0')
+    implementation("net.kyori:adventure-platform-fabric:${adventure_platform_version}")
     implementation('org.yaml:snakeyaml:2.7')
     include('org.yaml:snakeyaml:2.7')
 }
